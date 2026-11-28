@@ -1,0 +1,38 @@
+name: Analysis task
+description: Propose a research question, data change, or empirical extension
+title: "[Analysis] "
+labels: ["analysis"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: State the question or estimand precisely.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs and provenance
+      description: List datasets, fields, units, dates, and sources.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Proposed method
+      description: Include timing, sample, benchmark, and inference choices.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Acceptance criteria
+      description: List testable outputs and checks.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and limitations
+      description: Note look-ahead bias, circularity, missingness, or source constraints.

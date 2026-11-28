@@ -1,0 +1,28 @@
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Generated data and research outputs
+data/interim/*
+!data/interim/README.md
+data/processed/*
+!data/processed/README.md
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/tables/*
+!outputs/tables/.gitkeep
+
+# Local scratch space and secrets
+.env
+scratch/
+tmp/

@@ -1,0 +1,22 @@
+[project]
+name = "Supply-chain Network Contagion"
+as_of_date = "2026-11-27"
+
+[data]
+workbook = "data/raw/SIG_HBM_data_clean.xlsx"
+weekly_sheet = "Weekly returns"
+financials_sheet = "Financials"
+notes_sheet = "Notes"
+interim_dir = "data/interim"
+processed_dir = "data/processed"
+
+[analysis]
+market_ticker = "SPY.P"
+return_unit = "percent"
+event_threshold_pct = 5.0
+max_lag_weeks = 4
+contagion_threshold = 0.5
+
+[outputs]
+figures_dir = "outputs/figures"
+tables_dir = "outputs/tables"
