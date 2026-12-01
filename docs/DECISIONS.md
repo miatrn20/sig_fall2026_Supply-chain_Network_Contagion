@@ -23,3 +23,25 @@ Record decisions that materially affect the research design or data contract. Ap
 - **Alternatives considered:** Notebook-only workflow; inferred edges from returns.
 - **Consequences:** Initial setup is slightly heavier, but analyses become testable and less likely to mix exploration with production logic.
 - **Evidence:** Initial repository structure.
+
+## 2026-11-30 - Exploratory modeling choices for methods review
+
+- **Status:** Proposed
+- **Owners:** Laksh modeling workstream, pending team confirmation
+- **Decision:** Compare analyst-proposed equal-weight HBM, accelerator, server and cloud
+  baskets alongside individual firms. Use SPY-controlled OLS with four-lag HAC errors,
+  trailing 13/26/52-week correlations, one-to-four-week single and joint lag models,
+  reverse directions, future-return placebos and expanding one-week forecasts.
+- **Reason:** Separate same-week association, delayed association and out-of-sample
+  prediction before sourced supply events and network edges are available.
+- **Alternatives considered:** Raw returns and unit-beta SPY subtraction, individual firms
+  instead of baskets, shorter/longer windows, single versus joint lags, historical-mean
+  and own-return-plus-lagged-SPY forecast baselines.
+- **Consequences:** These are exploratory comparisons rather than accepted final design
+  changes. Exclude the uncertain final week in the primary run and include it in a
+  sensitivity. Keep original data and baseline configuration unchanged. Correct test
+  families with Benjamini-Hochberg and expose all results, including reverse signals.
+  Financial moderators and physical-output claims await verified inputs. Final sample,
+  classifications, shock definitions and inference still require two methods reviewers.
+- **Evidence:** `explore` command, manifest, exported strategy tables and timing tests.
+  Tracking: [analysis issue #1](https://github.com/miatrn20/sig_fall2026_Supply-chain_Network_Contagion/issues/1).
