@@ -49,6 +49,24 @@ python -m supply_chain_contagion validate --config configs/baseline.toml
 python -m supply_chain_contagion prepare --config configs/baseline.toml
 ```
 
+### Exploratory return analysis
+
+```bash
+uv run python -m supply_chain_contagion explore --output /absolute/path/to/new-results
+```
+
+This writes an offline HTML report, CSV tables, PNG figures, and a provenance manifest.
+The output directory must be new. Group memberships and specifications are proposed
+exploratory choices awaiting team methods review. The primary run excludes the uncertain
+final week and also reports an all-week sensitivity. It compares raw and market-controlled
+relationships, rolling windows, single and joint lags, reverse directions, and expanding
+forecasts. These results do not identify supply shocks.
+
+For a sourced event study, also pass `--events events.csv --exposures exposures.csv`.
+The required columns and windows are documented in `events.event_study`. The event CSV
+must explicitly assign Friday event weeks and explain announcement/session timing.
+No synthetic event inputs are used in real-data reports.
+
 `prepare` writes two reproducible files to `data/interim/`:
 
 - `weekly_returns_long.csv`: one firm-week observation per row, including simple and log returns;

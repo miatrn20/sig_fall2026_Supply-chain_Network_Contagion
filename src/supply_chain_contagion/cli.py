@@ -15,11 +15,23 @@ def build_parser() -> argparse.ArgumentParser:
     for name in ("validate", "prepare"):
         command = subparsers.add_parser(name)
         command.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
+    explore = subparsers.add_parser(
+        "explore", help="Generate exploratory tables and an offline report"
+    )
+    explore.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
+    explore.add_argument("--output", type=Path, required=True, help="New output directory")
+    explore.add_argument("--events", type=Path, help="Verified supply-news CSV")
+    explore.add_argument("--exposures", type=Path, help="Sourced event-company exposure CSV")
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.command == "explore":
+        from supply_chain_contagion.exploratory_report import run_exploration
+
+        print(run_exploration(args.config, args.output, args.events, args.exposures))
+        return
     if args.command == "validate":
         issues = validate(args.config)
         if not issues:

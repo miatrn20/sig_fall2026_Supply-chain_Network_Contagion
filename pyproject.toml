@@ -35,6 +35,9 @@ supply-chain-contagion = "supply_chain_contagion.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+supply_chain_contagion = ["report_template.html"]
+
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]

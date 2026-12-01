@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SIG HBM exploratory analysis</title>
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#152432;background:#f5f4ef;margin:0}
+main{max-width:1120px;margin:auto;padding:48px 30px}h1{font-size:42px;line-height:1.15}
+h2{margin-top:52px}.tag{color:#95551f;font-weight:700;letter-spacing:.08em}
+.callout{background:#e3eee9;border-left:5px solid #286a55;padding:20px 26px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}th{background:#dfe9e6}
+img{width:100%;height:auto}figure{margin:30px 0;background:white;padding:12px}
+figcaption,small{font-size:13px;color:#53616c}code{background:#e5e7e4;padding:2px 5px}
+a{color:#176b60}li{margin:9px 0}</style><main>
+<p class="tag">SIG · HBM SUPPLY CHAIN · EXPLORATORY</p>
+<h1>Do upstream stock movements travel down the AI ladder?</h1>
+<p>Prepared $created_local. Source workbook from Refinitiv, reshaped before entering the repository.
+This run studies return associations. Event input status is $event_status.
+Provisional groups await sourced network edges.</p>
+<div class="callout"><b>The current evidence</b><p>
+$single_significant of $single_count single-lag tests pass a 5% Benjamini-Hochberg threshold.
+$joint_significant of $joint_count joint four-lag tests pass their separate adjusted threshold.
+$forecast_improvements of $forecast_count enhanced forecast specifications improve mean squared error
+on later weeks. These counts summarize exploratory specifications, not independent replications.</p></div>
+<p>Among the proposed forward directions, $forward_joint_count of five joint lag tests pass the
+adjusted threshold, and $forward_forecast_count of ten lag-based forecast extensions improve
+on the baseline. The number of adjusted joint signals in reverse directions is $reverse_joint_count.
+The same-week tables and lag tables answer different questions. A visible same-week relationship
+can coexist with little ability to predict later returns.</p>
+<h2>1. Inputs and measurement choices</h2>
+<p>The workbook contains 204 weeks and 16 companies plus SPY. The primary exploratory sample uses the first 203 weeks,
+through $primary_end, because the final week has an unresolved completeness note.
+All 204 weeks are retained in a separate sensitivity run. Raw data are unchanged. These choices are analyst proposals
+pending team methods review, not accepted changes to the repository baseline.</p>
+<p>Returns are simple weekly percentage returns in local currency. One unit means one percentage point.
+The equal-weight baskets are illustrative local-return composites, not USD investor portfolios.
+Missing values, duplicate observations and calendar gaps are checked before modeling.</p>
+<div class="scroll">$quality_table</div>
+<p>Financials cover seven firms over 20 quarters each. Their currency magnitudes and availability dates remain unresolved.
+Financial moderators are deferred until units and publication dates are verified. The data-quality table records coverage.
+No observed HBM price or physical supply series is present.</p>
+<h2>2. Provisional company groups</h2><div class="scroll">$groups_table</div>
+<p>These are analyst classifications for exploratory comparison. Every company has other businesses.
+TSMC is kept in Context because foundry exposure does not establish a serial HBM-customer rung.
+Context is a comparison group, not a verified unexposed control. No supplier-customer edges are inferred from correlations.</p>
+$returns_plot
+$correlations_plot
+<h2>3. Correlations through time</h2>
+<p>Rolling correlations use only the trailing window. Partial correlations remove the linear relationship with SPY
+within that same window. Adjacent windows share observations, so curves are descriptive and carry no pointwise significance claims.</p>
+$rolling_plot
+$window_plot
+<h2>4. Same-week regression strategies</h2>
+<p>For each company or basket, regress downstream returns on the HBM basket. Compare raw OLS, subtraction of SPY
+from both sides, and OLS with SPY as a separate control. Models use identical eligible weeks.
+The market-controlled model estimates y(t) = intercept + beta × HBM(t) + gamma × SPY(t) + error.</p>
+<p>Uncertainty uses Newey-West HAC standard errors with four lags and a finite-sample t reference.
+The HAC kernel uses actual weekly calendar distances, including when a sensitivity removes weeks.
+Intervals are individual 95% intervals. BH q-values adjust slope tests separately within each strategy and aggregation level.
+A coefficient of 0.2 means a 1 pp HBM basket movement is associated with a 0.2 pp outcome movement, conditional on the controls.</p>
+<div class="scroll">$regression_table</div>
+$regression_plot
+<p>Individual firms differ substantially, so the basket summaries should be read alongside this table.</p>
+<div class="scroll">$company_regression_table</div>
+<h2>5. Delayed relationships and falsification</h2>
+<p>Single-lag models include current SPY and the outcome's previous-week return, then one upstream lag from one to four weeks.
+Joint models include all four upstream lags. Individual lag models and joint models share the same lag-4-eligible sample.
+Five proposed forward comparisons and their five reverse comparisons are tested.
+Future-upstream placebos are reported separately. They are diagnostics for common information or timing, not trading signals.</p>
+<p>BH adjustment covers 40 single-lag coefficients, 40 joint-model coefficients, 10 joint Wald tests,
+and 10 future placebos as separate families within each scenario. The entire project remains exploratory.
+Trying several scenarios increases researcher flexibility beyond these within-family corrections.</p>
+$lags_plot
+<div class="scroll">$joint_table</div>
+<h2>6. Prediction on later weeks</h2>
+<p>Expanding-window forecasts begin after 104 usable training rows. Each forecast targets the next weekly return
+using only already-observed own returns, SPY, and upstream returns. Market returns in the forecast target week are excluded.
+All strategies predict identical weeks. The training sample ends strictly before each target week.</p>
+<p>The forecast evaluation runs from $forecast_start through $forecast_end.</p>
+<p>The baseline uses the outcome's previous return and previous SPY return. Extensions add one upstream lag or four upstream lags.
+The historical-mean comparator uses only the training sample's average return.
+Out-of-sample R² above zero means lower squared prediction error than that baseline. Negative values mean worse prediction.
+These scores do not include transaction costs or support a trading recommendation.</p>
+$forecast_plot
+<div class="scroll">$forecast_table</div>
+<p>Historical-mean forecasts provide a simpler check against the regression baseline.
+Rows repeat when paths share a target, because these comparators use no upstream information.</p>
+<div class="scroll">$mean_comparison_table</div>
+<h2>7. Sensitivity checks</h2><div class="scroll">$sensitivity_table</div>
+<p>Scenarios compare exclusion/inclusion of the uncertain final week, the first and second calendar subperiods,
+100 × log(1 + r/100), and removal of the top 5% of absolute-SPY-return target weeks.
+For stress-week exclusion, lags are constructed before rows are filtered, preserving true calendar spacing.
+Separate leave-one-HBM-producer-out estimates show dependence on the basket membership.
+Cook's-distance checks remove one influential regression row per outcome after constructing the model frame.
+Subperiod and log-return results have different sample sizes or interpretations and should not be ranked by p-value.</p>
+<p>Leaving out one HBM producer at a time gives the following same-week estimates.</p>
+<div class="scroll">$producer_sensitivity_table</div>
+<p>Removing the most influential week from each market-controlled group regression gives these estimates.
+This is a post-estimation diagnostic, not a proposed final sample exclusion.</p>
+<div class="scroll">$influence_table</div>
+<h2>8. Strategy tradeoffs and working recommendation</h2><div class="scroll">$tradeoffs_table</div>
+<p>Use market-controlled OLS and a 26-week rolling partial-correlation chart as readable exploratory summaries.
+Show individual-company results alongside baskets. Use joint-lag tests and later-week prediction scores when discussing delay.
+Retain the raw, 13-week, 52-week, reverse-direction, and sensitivity outputs as checks.
+This recommendation favors interpretability and explicit controls, not the largest coefficient or smallest p-value.</p>
+<h2>9. Event study prepared for verified inputs</h2>
+<p>The reusable event-study function estimates each firm's market model over 52 weeks at offsets -60 through -9,
+then reports abnormal returns from -4 through +4 and their cumulative sums in percentage points.
+It requires sourced supply events, explicit event-week timing, direction (tightening/expansion), and sourced exposure/control assignments.
+Incomplete windows fail validation. Overlapping event windows and other events in the estimation period are flagged.
+Synthetic fixtures test the function, and no fixture is presented as a real event result.</p>
+<h2>10. What remains before the final project</h2><ul>
+<li>Fareen supplies dated HBM supply news and documented company connections. The team confirms group membership and Chart 2.</li>
+<li>Anh confirms source return conventions, final-week completeness, corporate-action handling, and fiscal/financial units.</li>
+<li>Verify announcement timing across Korea, Hong Kong and US sessions. A one-week lead can reflect market closing times.</li>
+<li>Add region and semiconductor/AI controls where available. SPY alone leaves regional, currency, technology and demand factors.</li>
+<li>Freeze the main hypothesis and inference plan, obtain the repository's methods review, then run the sourced event study.</li>
+<li>Check event overlap and anticipation. Scarcity may raise suppliers' prices while hurting downstream production.</li>
+<li>Integrate final reviewed findings into slides. No causal supply-shock or physical-output estimates are established here.</li></ul>
+<h2>Reproduction and files</h2>
+<p>Run <code>uv sync --frozen --extra dev</code>, then
+<code>uv run python -m supply_chain_contagion explore --output /absolute/output/directory</code>.
+For real events add <code>--events events.csv --exposures exposures.csv</code> using the contracts in the event-study docstring.</p>
+<p>Every CSV is in <code>tables/</code>. PNGs are in <code>figures/</code>. This report embeds its figures and opens offline.
+The manifest records source hash, base commit, sample choices, software versions and event status.</p>
+<p><a href="https://github.com/miatrn20/sig_fall2026_Supply-chain_Network_Contagion">Source repository</a></p>
+</main></html>
